@@ -1,4 +1,4 @@
-"""Independent implementation on a published benchmark definition. No training."""
+"""Independent implementation on a published benchmark definition. Rebuild plus frozen review."""
 import hashlib, io, os, zipfile
 from math import exp, isfinite
 import numpy as np
@@ -44,8 +44,10 @@ def run():
     assert round(roc_auc_score(y[va],predicted),4)==.7235
     assert audit(y[va],predicted,[score(row[::-1]) for row in X[va]])['status']=='REJECT'
     from validation import validate
-    validate(y[va],predicted,X[va])
-    print("Seeded reversed feature order detected. Rebuilt model only, no approval.")
+    from handoff import load,verify
+    frozen=verify(load(),data,a,fold,y,predicted,['LIMIT_BAL','PAY_0','BILL_AMT1','PAY_AMT1'])
+    validate(y[va],frozen,X[va])
+    print("Seeded reversed feature order detected. Frozen reference verified, no approval.")
 
 if __name__=='__main__':
     run()

@@ -1,4 +1,11 @@
 # Credit Model Assurance Lab
-Simulated review of [CreditOptima snapshot logistic benchmark](https://github.com/susayold/creditoptima-risk-strategy/actions/runs/49115167112). Reconstruct development cohort and model, independently compute scores from coefficients, reconcile Brier and AUC to published rounding and challenge feature order. Same author, no organizational independence or frozen artifact verification. Seeded findings are tests. No final holdout evaluation.
-[UCI, I-C Yeh](https://doi.org/10.24432/C55S3H), CC BY 4.0. Transformed for grouped validation. Run on GitHub Actions. No raw uploads.
-Development validation by signed bill-to-limit ratio. Low support if N < 100 or either class < 20. Odds shift is an intentionally injected defect. Segment metrics are descriptive. No fairness or production approval claim.
+Simulated independent review by the same author. No organizational independence or lending authorization.
+
+## Intake
+The source is I-C Yeh [UCI 350](https://doi.org/10.24432/C55S3H), CC BY 4.0. Numeric snapshot fields are standardized using training statistics. The portable snapshot model and hash evidence come from [CreditOptima](https://github.com/susayold/creditoptima-risk-strategy/actions/runs/49127047432), commit in intake.json. No source rows or score vectors are committed. The digest detects mismatch with a reviewed receipt, not malicious replacement of both files.
+
+## Review procedure
+Run research on a hosted GitHub runner. Check source hash and ordered schema, recreate group folds, verify membership digest, score frozen coefficients by scalar arithmetic, check rounded vector digest, compare to independent refit and reproduce development AUC and Brier. Test deliberate column reversal, overlap, changed source, invalid probabilities and monotone odds drift. Inspect calibration in signed bill/limit bands on the same validation set. Suppress groups below 100 observations or 20 in either class.
+
+This evaluates implementation on development data. No OOT, external population or final test claim. No scores used for lending.
+
