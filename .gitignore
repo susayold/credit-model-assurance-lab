@@ -1,0 +1,16 @@
+**/data/
+**/raw/
+*.csv
+*.parquet
+*.xlsx
+*.xls
+*.zip
+*.gz
+*.pkl
+*.joblib
+*.env*
+*.pem
+*.key
+*.tfstate*
+.terraform/
+__pycache__/
