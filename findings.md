@@ -8,8 +8,7 @@ Purpose: decide whether this build can be used as a reproducible research benchm
 | V03 | Seeded | High | Reversed field order broke naive score calculation | Fixed in implementation. Stable sigmoid, ordered schema check, scalar vs frozen verification and negative test. |
 | V04 | Seeded | High | Halving odds leaves AUC 0.72351 unchanged but O/E reaches 1.6774 | Retest with original probabilities. Monitor O/E and calibration in addition to AUC. |
 | V05 | Seeded | High | Zero out PAY_0 only on a separate test copy | Compare challenger degradation, restore original array and require exact predictions. Block corrupt upstream feed in operational design. |
-
-Stress tests are software checks. Explanatory comparisons reuse known development labels and do not independently validate generalization. No claim of independent organizational standing.
-
 | V06 | Seeded | High | Stale version and floating point threshold flip | Model owner rejects aliases and any full-precision mismatch before the next release. See test_parity.py. |
 | V07 | Diagnostic | Medium | Rounding to two places before a 0.20 test threshold can change flags | Reporting owner must apply rounding only for display before the next release. No business cutoff is proposed. Verify in CUTOFF_AUDIT. |
+
+Stress cases are software checks on development labels. No organizational independence is claimed.
