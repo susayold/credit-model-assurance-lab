@@ -11,3 +11,5 @@ Purpose: decide whether this build can be used as a reproducible research benchm
 
 Stress tests are software checks. Explanatory comparisons reuse known development labels and do not independently validate generalization. No claim of independent organizational standing.
 
+| V06 | Seeded | High | Stale version and floating point threshold flip | Model owner rejects aliases and any full-precision mismatch before the next release. See test_parity.py. |
+| V07 | Diagnostic | Medium | Rounding to two places before a 0.20 test threshold can change flags | Reporting owner must apply rounding only for display before the next release. No business cutoff is proposed. Verify in CUTOFF_AUDIT. |
