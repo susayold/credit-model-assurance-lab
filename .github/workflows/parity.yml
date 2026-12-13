@@ -13,10 +13,11 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - run: pip install mlflow-skinny==3.3.2 sqlalchemy==2.0.43 alembic==1.16.5
+      - run: pip install mlflow==3.3.2 sqlalchemy==2.0.43 alembic==1.16.5
       - run: |
           docker build -t score .
           docker run --read-only --rm -d --name score -p 127.0.0.1:8765:8765 score
           trap 'docker stop score' EXIT
-          curl --retry 8 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:8765/openapi.json >/dev/null
+          curl --retry 8 --retry-all-errors --retry-delay 1 -fsS http://127.0.0.1:8765/openapi.json >/dev/null
           python verify_service.py
+
