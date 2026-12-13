@@ -9,3 +9,4 @@ Run research on a hosted GitHub runner. Check source hash and ordered schema, re
 
 This evaluates implementation on development data. No OOT, external population or final test claim. No scores used for lending.
 
+[Review decision and evidence](INDEPENDENT_STYLE_REVIEW.md)
