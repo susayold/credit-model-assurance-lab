@@ -47,9 +47,12 @@ def run():
     from handoff import load,verify
     frozen=verify(load(),data,a,fold,y,predicted,['LIMIT_BAL','PAY_0','BILL_AMT1','PAY_AMT1'])
     validate(y[va],frozen,X[va])
+    from challenge import challenge
+    challenge(X,y,tr,va,frozen,groups)
     print("Seeded reversed feature order detected. Frozen reference verified, no approval.")
 
 if __name__=='__main__':
     run()
+
 
 
