@@ -1,3 +1,4 @@
 # Credit Model Assurance Lab
 Simulated review of [CreditOptima snapshot logistic benchmark](https://github.com/susayold/creditoptima-risk-strategy/actions/runs/49115167112). Reconstruct development cohort and model, independently compute scores from coefficients, reconcile Brier and AUC to published rounding and challenge feature order. Same author, no organizational independence or frozen artifact verification. Seeded findings are tests. No final holdout evaluation.
 [UCI, I-C Yeh](https://doi.org/10.24432/C55S3H), CC BY 4.0. Transformed for grouped validation. Run on GitHub Actions. No raw uploads.
+Development validation by signed bill-to-limit ratio. Low support if N < 100 or either class < 20. Odds shift is an intentionally injected defect. Segment metrics are descriptive. No fairness or production approval claim.

@@ -43,8 +43,11 @@ def run():
     assert result['status']=='PARITY_OK' and round(result['brier'],5)==.14526
     assert round(roc_auc_score(y[va],predicted),4)==.7235
     assert audit(y[va],predicted,[score(row[::-1]) for row in X[va]])['status']=='REJECT'
+    from validation import validate
+    validate(y[va],predicted,X[va])
     print("Seeded reversed feature order detected. Rebuilt model only, no approval.")
 
 if __name__=='__main__':
     run()
+
 
