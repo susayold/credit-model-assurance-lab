@@ -15,4 +15,6 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements.txt
       - run: python -m unittest -v
-      - run: python study.py >> "$GITHUB_STEP_SUMMARY"
+      - run: python study.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash
+

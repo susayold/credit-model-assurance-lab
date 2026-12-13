@@ -36,7 +36,7 @@ def run():
     predicted=model.predict_proba(scale.transform(X[va]))[:,1]
     def score(x):
         z=model.intercept_[0]+sum(w*(v-m)/s for w,v,m,s in zip(model.coef_[0],x,scale.mean_,scale.scale_))
-        return 1/(1+exp(-z))
+        return 1/(1+exp(-z)) if z>=0 else exp(z)/(1+exp(z))
     result=audit(y[va],predicted,[score(row) for row in X[va]],bool(set(groups[tr])&set(groups[va])))
     print("## UCI snapshot benchmark | simulated reviewer")
     print(result)
@@ -47,3 +47,4 @@ def run():
 
 if __name__=='__main__':
     run()
+
