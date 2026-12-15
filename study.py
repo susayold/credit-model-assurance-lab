@@ -28,9 +28,22 @@ def run():
     y=a.iloc[:,-1].to_numpy()
     groups=pd.util.hash_pandas_object(a.filter(regex="^(LIMIT_BAL|PAY_|BILL_AMT)"),index=False).to_numpy()
     fold=list(StratifiedGroupKFold(5,shuffle=True,random_state=137).split(a,y,groups))
+    from handoff import load,verify
+    from split_guard import partition,design
+    ref=load()
+    members=partition(groups,fold,ref)
+    if hashlib.sha256(members.tobytes()).hexdigest()!=ref['split_sha']:
+        raise ValueError('Cohort revision before fit')
     tr=np.sort(np.concatenate([v for _,v in fold[2:]]))
     va=fold[1][1]
-    X=a[['LIMIT_BAL','PAY_0','BILL_AMT1','PAY_AMT1']].to_numpy(dtype=float)
+    X=design(a,ref)
+    scoped=a.iloc[np.r_[tr,va]].copy()
+    original=design(scoped,ref)
+    scoped['PAY_FUTURE']=scoped.iloc[:,-1]
+    scoped['default payment next month']=1-scoped['PAY_FUTURE']
+    if not np.array_equal(original,design(scoped,ref)):
+        raise ValueError('Temporal leakage')
+    print('SPLIT_GUARD',len(fold),'FOLDS',len(scoped),'DEVELOPMENT_RECORDS')
     scale=StandardScaler().fit(X[tr])
     model=LogisticRegression(max_iter=500).fit(scale.transform(X[tr]),y[tr])
     predicted=model.predict_proba(scale.transform(X[va]))[:,1]
@@ -44,8 +57,7 @@ def run():
     assert round(roc_auc_score(y[va],predicted),4)==.7235
     assert audit(y[va],predicted,[score(row[::-1]) for row in X[va]])['status']=='REJECT'
     from validation import validate
-    from handoff import load,verify
-    frozen=verify(load(),data,a,fold,y,predicted,['LIMIT_BAL','PAY_0','BILL_AMT1','PAY_AMT1'])
+    frozen=verify(ref,data,a,fold,y,predicted,['LIMIT_BAL','PAY_0','BILL_AMT1','PAY_AMT1'])
     from parity import compare
     print('CUTOFF_AUDIT',compare(load()['version'],frozen,predicted))
     validate(y[va],frozen,X[va])

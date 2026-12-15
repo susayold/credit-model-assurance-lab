@@ -16,3 +16,19 @@ Stress cases are software checks on development labels. No organizational indepe
 ## Separate FM12 review
 
 V08 / Temporal calibration / Open. Under the fixed-forecast approximation only OOT excludes O/E of 1. Require new dated evidence. [Review](fm12_review.md).
+
+## Retest schedule for the research exercise
+
+These are proposed checkpoints as of 15 December 2026. Passing a software test does not resolve a population or temporal limitation. An overdue item remains open until the listed evidence exists.
+
+| IDs | Accountable role | Deadline | Evidence needed | Gate |
+|---|---|---|---|---|
+| V01 | Model owner | Before transfer to another population | New dated cohort, maturity and assignment review | Open |
+| V02 | Validation analyst | Before expanding beyond the benchmark | New sample in the negative bill band and calibration uncertainty | Open |
+| V03, V06 | Model engineer | Every build before packaging | Reject reversed, unknown, duplicate or missing fields and stale aliases | Automated |
+| V04, V05 | Validation analyst | Every model revision | Detect odds drift and corrupted repayment data, then restore original scores | Automated |
+| V07 | Reporting owner | Before every report export | Compare at full precision and quantify flag changes | Automated |
+| V08 | Mortgage model owner | Before recalibration or promotion | New dated sample and documented calibration review | Open |
+| V09 | Data engineer | Before each snapshot fit | Reject cross-fold history overlap, altered membership and future columns in the approved schema | Automated |
+
+V09 is a seeded control. The guard uses identical-history groups, so it cannot detect an unobserved borrower alias. The snapshot benchmark uses folds 2–4 for fitting and fold 1 for development validation. Fold 0 is excluded from the feature mutation and performance check.
