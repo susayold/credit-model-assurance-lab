@@ -1,0 +1,25 @@
+name: Portfolio research
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  reports:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5
+      - run: python monitor.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measures
+          path: measures.json
+          if-no-files-found: error
