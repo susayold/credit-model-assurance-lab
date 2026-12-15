@@ -1,5 +1,7 @@
 # Model Assurance Lab · Credit score validation
 
+**[V3 · Third-party scorecard review](validation_committee.md)** · [Aggregate evidence](measures.json)
+
 [![Research tests](https://github.com/susayold/credit-model-assurance-lab/actions/workflows/research.yml/badge.svg)](https://github.com/susayold/credit-model-assurance-lab/actions/workflows/research.yml) · [Portfolio](https://github.com/susayold/credit-risk-cloud-platform) · [Offline dashboard](showcase/index.html)
 
 **Can a model keep its AUC and still produce unreliable probabilities?** Yes. In a deliberate fault test, halving logistic odds preserved AUC at 0.724 and moved observed-to-expected events from 1.002 to 1.677. I restricted the model to research use.
