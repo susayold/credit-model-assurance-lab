@@ -23,3 +23,7 @@ Recomputed all 71 entries across 14 features using 600 at 50 good to 1 bad and 2
 | CreditParam 4-month D3 | Research forecast, high | Compare original and updated forecast on later loans before recommending recalibration |
 
 Priorities are proposed for this exercise. Reassess on every revision and require new outcomes before closing performance findings. No organizational approval or third-party predictive accuracy claim.
+
+## Additional temporal challenge · D3 within four months
+
+[Source aggregates](https://github.com/susayold/credit-risk-parameter-modeling/blob/b683416/measures.json) · [Separate calculation](temporal_review.py). On 956,195 later loans the recalibrated O/E of 0.881 has an approximate Wilson interval of 0.838–0.926 holding mean predictions fixed. Score PSI 0.071 does not clear this finding. The highest band captures 60.53% of events at 8.43× overall prevalence. This is a monitoring signal, not a proposed rejection cutoff. Sampling dependence and model uncertainty are omitted. Cannot recover individual errors or verify rank within bands. Owner to test a later mature cohort before promotion. No change to open FM12 findings.
