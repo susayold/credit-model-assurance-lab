@@ -54,3 +54,7 @@ Chọn Actions → research → Run workflow trên GitHub hosted. Xem lần lư�
 
 ## Phụ lục kiểm tra ngưỡng • 14/12/2026
 [Run 49146606689](https://github.com/susayold/credit-model-assurance-lab/actions/runs/49146606689) thử ngưỡng kỹ thuật 0,20 trên 6.017 quan sát phát triển. Tính độc lập và tính lại khớp hoàn toàn khi giữ đủ độ chính xác. Có 2.894 điểm từ 0,20 trở lên. Nếu làm tròn đến hai chữ số theo half-up trước khi so, số này tăng thành 2.995. Có 101 điểm đổi nhóm (1,68%). V07 yêu cầu chỉ làm tròn lúc hiển thị. V06 chặn tên phiên bản cũ và alias không xác định. Đây là thử nghiệm bổ sung sau báo cáo, không xác lập ngưỡng kinh doanh. Giữ nguyên kết luận CONDITIONAL.
+
+## V09 · Group separation before fitting
+
+[Hosted check](https://github.com/susayold/credit-model-assurance-lab/actions/runs/49448362084) confirmed the five-fold membership digest before model fitting. On 23,914 development records, reversing the target and injecting a future repayment field left the approved feature matrix unchanged. The 6,086 reserved rows did not enter this check. The history fingerprint cannot identify borrowers under different histories. The [findings register](findings.md) lists owners and retest conditions. V01, V02 and the separate FM12 calibration finding V08 remain open.

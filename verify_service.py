@@ -13,6 +13,8 @@ def check():
     for x in itertools.product([10000,200000,1000000],range(-2,9),[-1000,0,100000],[0,20000]):
         row=dict(zip(r['features'],x))
         out=post(dict(reversed(list(row.items()))))
+        if post(row)!=out or post(row)!=out:
+            raise AssertionError("Repeated API result changed")
         terms=[((x[i]-r['mean'][i])/r['scale'][i])*r['weights'][i] for i in range(4)]
         odds=math.exp(math.fsum(terms)+r['bias'])
         p=odds/(odds+1)
@@ -28,7 +30,7 @@ def check():
         else: raise AssertionError('Bad payload accepted')
     mlflow.set_tracking_uri("sqlite:////tmp/assurance.db")
     mlflow.set_experiment('offline-parity')
-    metrics=dict(cases=len(errs),max_error=max(errs),review=flagged,invalid_rejected=6)
+    metrics=dict(cases=len(errs),repeat_checks=2*len(errs),max_error=max(errs),review=flagged,invalid_rejected=6)
     with mlflow.start_run() as run:
         mlflow.log_params(dict(version=r['version'],sha256=out['sha256']))
         mlflow.log_metrics(metrics)
