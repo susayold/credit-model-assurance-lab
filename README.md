@@ -1,5 +1,7 @@
 # Model Assurance Lab · Credit score validation
 
+**[V4 · Third-party outcomes review](lc_review.md)**
+
 **[V3 · Third-party scorecard review](validation_committee.md)** · [Aggregate evidence](measures.json)
 
 [![Research tests](https://github.com/susayold/credit-model-assurance-lab/actions/workflows/research.yml/badge.svg)](https://github.com/susayold/credit-model-assurance-lab/actions/workflows/research.yml) · [Portfolio](https://github.com/susayold/credit-risk-cloud-platform) · [Offline dashboard](showcase/index.html)
