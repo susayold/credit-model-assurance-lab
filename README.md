@@ -1,5 +1,7 @@
 # Model Assurance Lab · Credit score validation
 
+**[V5 · Release drift, label ambiguity and missing outcome challenge](snapshot_review.md)**
+
 **[V4 · Third-party outcomes review](lc_review.md)**
 
 **[V3 · Third-party scorecard review](validation_committee.md)** · [Aggregate evidence](measures.json)

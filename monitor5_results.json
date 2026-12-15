@@ -1,0 +1,18 @@
+{
+  "recent": "hold",
+  "recent_matched": 400170,
+  "recent_changed": 0,
+  "new_defaults": 0,
+  "historic_matched": 71179,
+  "fee_gap": 21256,
+  "change": 26511449.58,
+  "current": [
+    0.11829929137140476,
+    0.5376406836181742
+  ],
+  "overdue": [
+    0.43590571520826604,
+    0.6402970616725864
+  ],
+  "label_disagreement": 0.44968019537155485
+}
