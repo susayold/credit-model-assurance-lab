@@ -1,5 +1,25 @@
-# Credit Model Assurance Lab
-Simulated independent review by the same author. No organizational independence or lending authorization.
+# Model Assurance Lab · Credit score validation
+
+[![Research tests](https://github.com/susayold/credit-model-assurance-lab/actions/workflows/research.yml/badge.svg)](https://github.com/susayold/credit-model-assurance-lab/actions/workflows/research.yml) · [Portfolio](https://github.com/susayold/credit-risk-cloud-platform) · [Offline dashboard](showcase/index.html)
+
+**Can a model keep its AUC and still produce unreliable probabilities?** Yes. In a deliberate fault test, halving logistic odds preserved AUC at 0.724 and moved observed-to-expected events from 1.002 to 1.677. I restricted the model to research use.
+
+**[Review report](INDEPENDENT_STYLE_REVIEW.md)** · [Findings register](findings.md) · [API controls](parity.md) · [Mortgage review](fm12_review.md)
+
+[![Assurance dashboard preview](showcase/preview.png)](showcase/index.html)
+
+**Explore the results** · [Download HTML](https://drive.google.com/open?id=1in4iPW1hAwJibc6jBl6wdfyWEIpNDW_y) or open `showcase/index.html` from a checkout. Select a chart row for context. Switch metrics or export the visible series as CSV. All data are aggregated and embedded.
+
+## What I checked
+
+| Control | Result | Implication |
+|---|---|---|
+| [Score reconstruction](handoff.py) | Maximum absolute probability difference about 1.06 × 10⁻¹⁵ on 6,017 validation records | The implementation reproduced the frozen snapshot score. |
+| [Rounding](parity.py) | 101 flags changed when probabilities were rounded to two decimals before a 20% test cutoff | Compare at full precision. Round only for display. |
+| [API parity](verify_service.py) | 198 synthetic requests matched scores, model version, flags and reasons. Six invalid requests were rejected. | The offline container passed its implementation checks. |
+| [FM12 aggregate review](external_review.py) | Later-period O/E was 0.893 with an approximate interval of 0.837–0.952 | Flag temporal miscalibration for follow-up using a fresh sample. |
+
+The same author developed and reviewed the models in separate codebases. The UCI study uses development data. The FM12 review checks aggregates, so it cannot reconstruct individual mortgage scores. No live credit decision is authorized.
 
 ## Intake
 The source is I-C Yeh [UCI 350](https://doi.org/10.24432/C55S3H), CC BY 4.0. Numeric snapshot fields are standardized using training statistics. The portable snapshot model and hash evidence come from [CreditOptima](https://github.com/susayold/creditoptima-risk-strategy/actions/runs/49127047432), commit in intake.json. No source rows or score vectors are committed. The digest detects mismatch with a reviewed receipt, not malicious replacement of both files.
