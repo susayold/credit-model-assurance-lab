@@ -12,3 +12,5 @@ This evaluates implementation on development data. No OOT, external population o
 [Review decision and evidence](INDEPENDENT_STYLE_REVIEW.md)
 
 [Docker, FastAPI and MLflow controls](parity.md)
+
+[Separate FM12 temporal calibration review](fm12_review.md) • OOT flagged, 111.26 excess predicted events.

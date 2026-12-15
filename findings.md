@@ -12,3 +12,7 @@ Purpose: decide whether this build can be used as a reproducible research benchm
 | V07 | Diagnostic | Medium | Rounding to two places before a 0.20 test threshold can change flags | Reporting owner must apply rounding only for display before the next release. No business cutoff is proposed. Verify in CUTOFF_AUDIT. |
 
 Stress cases are software checks on development labels. No organizational independence is claimed.
+
+## Separate FM12 review
+
+V08 / Temporal calibration / Open. Under the fixed-forecast approximation only OOT excludes O/E of 1. Require new dated evidence. [Review](fm12_review.md).
