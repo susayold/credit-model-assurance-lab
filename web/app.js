@@ -830,6 +830,28 @@ function registry() {
       r.id + " · " + choice[0],
       actions(status(r) + tag(choice[1]) + tag(r.priority)) +
         p(choice[2]) +
+        (r.run
+          ? table(
+              [t("Bước", "Step"), t("Kết quả", "Status")],
+              [
+                [
+                  t("Phát hiện", "Detection") + " · " + cases()[r.case],
+                  result(false),
+                ],
+                [
+                  t("Kiểm tra lại", "Retest") +
+                    " · " +
+                    (r.case === "round"
+                      ? "Docker"
+                      : r.case === "feed"
+                        ? "Boosting"
+                        : t("Đối chứng sạch", "Clean control")),
+                  result(r.status === "verified"),
+                ],
+                [t("Phiên bản", "Revision"), d.commit.slice(0, 7)],
+              ],
+            )
+          : "") +
         cap(
           r.run
             ? t(
@@ -871,7 +893,7 @@ function registry() {
             t("Trạng thái", "Status"),
           ],
           list.map((x) => [
-            jump("findings", x.id, { finding: x.id }),
+            jump("findings", x.id, { finding: x.id, case: x.case }),
             rec[+x.id.slice(1) - 1][0],
             x.kind,
             x.priority,
@@ -1039,7 +1061,12 @@ const pages = {
   release,
   proof,
 };
+function related(key) {
+  return findings.find((x) => x.case === key)?.id || "V07";
+}
 function url(id, patch = {}) {
+  if (patch.case && patch.case !== s.case && !patch.finding)
+    patch = { ...patch, finding: related(patch.case), filter: "all" };
   const q = new URLSearchParams();
   for (const [k, x] of Object.entries({ ...s, ...patch }))
     if (x !== defaults[k]) q.set(k, x);
@@ -1077,6 +1104,13 @@ function read() {
 }
 function render(focus) {
   english = s.lang === "en";
+  if (
+    s.filter === "all" &&
+    !new URLSearchParams(location.search).has("finding") &&
+    focus === undefined &&
+    s.finding === "V07"
+  )
+    s.finding = related(s.case);
   gate = gates[s.case];
   study = d.series[gate.series] || null;
   control = study ? d.series[study.base === "tree" ? "tree" : "clean"] : null;
@@ -1137,6 +1171,15 @@ function render(focus) {
         " · " +
         t("Chỉ nghiên cứu", "Research only"),
     );
+  if (page === "findings" || page === "proof") {
+    const badge = $(".toolbar span");
+    badge.className = "neutral";
+    badge.textContent =
+      page === "findings"
+        ? t("Sổ kiểm định", "Register")
+        : t("Hồ sơ chung", "Full record");
+  }
+
   if (page === "impact") hours();
   if (focus) $("#" + focus)?.focus({ preventScroll: true });
 }
@@ -1217,6 +1260,10 @@ $(".skip").onclick = (e) => {
 $("#main").onchange = (e) => {
   if (e.target.matches("select")) {
     s[e.target.id] = e.target.value;
+    if (e.target.id === "case") {
+      s.finding = related(s.case);
+      s.filter = "all";
+    }
     render(e.target.id);
   }
 };

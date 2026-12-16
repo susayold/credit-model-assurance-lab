@@ -38,7 +38,8 @@ def run():
             assert (
                 p.input_value("#case") == case and p.input_value("#cut") == cut
             ), p.url
-            assert data["gates"][case]["technical"] in p.inner_text(".toolbar")
+            if not p.url.endswith(("#findings", "#proof")):
+                assert data["gates"][case]["technical"] in p.inner_text(".toolbar")
 
         def download():
             with p.expect_download() as dl:
@@ -151,6 +152,8 @@ def run():
             else:
                 assert not p.locator(".tally").count()
         tab("findings")
+        p.select_option("#case", "odds")
+        assert "V04" in p.inner_text(".panel h2")
         p.select_option("#filter", "open")
         assert {r["id"] for r in download()} == {"V01", "V02", "V08"}
         p.select_option("#filter", "verified")
