@@ -26,3 +26,4 @@ def challenge(x,y,tr,va,reference,groups):
     if not np.array_equal(restored,challenger):
         raise ValueError("Restoration failed")
     print("Restored challenger parity verified")
+    return challenger,model.predict_proba(stressed)[:,1]

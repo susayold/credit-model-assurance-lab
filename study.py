@@ -62,12 +62,11 @@ def run():
     print('CUTOFF_AUDIT',compare(load()['version'],frozen,predicted))
     validate(y[va],frozen,X[va])
     from challenge import challenge
-    challenge(X,y,tr,va,frozen,groups)
+    tree,zero=challenge(X,y,tr,va,frozen,groups)
+    if os.getenv("ASSURANCE_RECORD")=="yes":
+        from impact import save
+        save(y[va],X[va],frozen,predicted,tree,zero,groups,fold,ref)
     print("Seeded reversed feature order detected. Frozen reference verified, no approval.")
 
 if __name__=='__main__':
     run()
-
-
-
-

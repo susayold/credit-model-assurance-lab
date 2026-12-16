@@ -1,0 +1,32 @@
+name: Release rehearsal
+on:
+  workflow_dispatch:
+  push:
+    branches: [assurance-v2]
+    paths: ['impact.py','replay.py','study.py','challenge.py','exercise.sh','.github/workflows/assurance.yml']
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      ASSURANCE_RECORD: 'yes'
+      OMP_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt mlflow==3.3.2 sqlalchemy==2.0.43 alembic==1.16.5
+      - run: python study.py
+      - run: bash exercise.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: measurements
+          path: |
+            impact.json
+            http.json
+          if-no-files-found: error
