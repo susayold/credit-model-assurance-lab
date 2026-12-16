@@ -11,7 +11,30 @@
     <link rel="stylesheet" href="style.css" />
     <script defer src="evidence.js"></script>
     <script defer src="app.js"></script>
-  </head>
+  <style>
+header .project-tools{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-left:auto;white-space:nowrap;font-size:14px}
+header .project-tools a{display:inline-flex;align-items:center;min-height:36px;font-weight:600}
+header .project-tools #lang{margin:0}
+@media(max-width:650px){
+header .wrap:is(.top,.mast){display:flex;flex-wrap:wrap;gap:4px 12px;padding:9px 0}
+header .project-tools{gap:12px;font-size:13px}
+header .project-tools #lang{padding:6px 10px;min-height:34px}
+}
+@media(max-width:480px){header .project-tools{width:100%;justify-content:flex-start}header .project-tools #lang{margin-left:auto}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const sync = () => {
+    const link = document.querySelector('.portfolio-home');
+    const target = new URL(link.href);
+    target.searchParams.set('lang', document.documentElement.lang);
+    link.href = target.href;
+  };
+  new MutationObserver(sync).observe(document.documentElement, {attributes:true,attributeFilter:['lang']});
+  sync();
+});
+</script>
+</head>
   <body>
     <a class="skip" href="#main">Đến nội dung / Skip navigation</a>
     <header>
@@ -26,13 +49,7 @@
               stroke-width="3"
             /></svg
           >Assurance<span>Lab</span></a
-        >
-        <a
-          class="author"
-          href="https://susayold.github.io/financial-risk-analytics-portfolio/#studies"
-          >Nguyễn Phạm Khôi Nguyên ↗</a
-        ><button id="print">In</button><button id="lang">EN</button>
-      </div>
+        ><div class="project-tools"><a class="portfolio-home" href="https://susayold.github.io/financial-risk-analytics-portfolio/#studies">Portfolio ↗</a><a href="https://github.com/susayold/credit-model-assurance-lab">GitHub ↗</a><button id="print">In</button><button id="lang">EN</button></div></div>
       <nav class="wrap" aria-label="Modules"></nav>
     </header>
     <main class="wrap" id="main" tabindex="-1">
