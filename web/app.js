@@ -62,8 +62,8 @@ function description() {
       "Baseline matches the reference. This Taiwan sample does not establish transferability.",
     ),
     round: t(
-      "Xác suất trả về vẫn đúng. Bản thử làm tròn trước khi gắn cờ nên có thể đổi kết quả ngay sát ngưỡng.",
-      "Returned probabilities match. The test build rounds before flagging, changing outcomes close to the cutoff.",
+      "Lỗi làm tròn được tạo có chủ đích. Xác suất trả về vẫn đúng nhưng làm tròn trước khi so với ngưỡng khiến một số hồ sơ bị gắn cờ sai.",
+      "A rounding defect was introduced for this test. Scores still match, but rounding before the cutoff check changes review flags.",
     ),
     odds: t(
       "Chia đôi odds giữ nguyên thứ tự rủi ro nhưng làm tổng số sự kiện dự báo giảm.",
@@ -236,7 +236,7 @@ function home() {
       "</div>";
   return (
     '<section class="hero"><div><span class="over">' +
-    result(gate.technical === "PASS") +
+    (gate.technical === "PASS" ? tag(t("Đạt kỹ thuật", "Technical pass"), "ok") : tag(t("Đã chặn bản lỗi", "Faulty build blocked"), "stop")) +
     " &nbsp; " +
     cases()[s.case] +
     "</span><h1>" +
@@ -376,6 +376,10 @@ function compare() {
   }
   return (
     top +
+    (s.case === "round" ? cap(t(
+      "Chênh lệch bằng 0 là đúng dự kiến. Lỗi chỉ thay đổi cờ rà soát, còn xác suất dùng để tính các chỉ số vẫn giữ nguyên.",
+      "Zero differences are expected here. Rounding changes the review flags but leaves the probabilities used for these metrics intact."
+    )) : "") +
     grid(
       panel(
         study.base === "tree" ? "Boosting" : "Logistic",
@@ -501,7 +505,7 @@ function api() {
                 t("Cặp B", "Pair B"),
                 t("Lưới cũ", "Legacy"),
                 t("Biên miền", "Domain edge"),
-                "422",
+                t("Thử dữ liệu sai · 422", "Invalid input · 422"),
                 t("Thiếu trường", "Missing field"),
               ][i] +
               "</button>",
@@ -530,7 +534,7 @@ function api() {
           actions(csvButton()),
       ),
       panel(
-        "HTTP " + x.status,
+        "HTTP " + x.status + (valid ? "" : t(" · Từ chối đúng dự kiến", " · Expected rejection")),
         valid
           ? table(
               [t("Chỉ tiêu", "Measure"), t("Kỳ vọng", "Expected"), ...stages()],
@@ -573,8 +577,8 @@ function api() {
               "</details>"
           : note(
               t(
-                "Cả ba lượt đều từ chối và không trả điểm. Mã lỗi đầu tiên · ",
-                "Rejected without scores at every stage. First error type · ",
+                "Đầu vào sai có chủ đích. Cả ba lượt đều từ chối đúng yêu cầu và không trả điểm. Lý do · ",
+                "This deliberately invalid request was rejected at every stage. No score was expected. Validation reason · ",
               ) + b,
             ),
       ),
@@ -591,8 +595,8 @@ function api() {
       ) +
         cap(
           t(
-            "Δ là số cờ sai. Mỗi lượt có 238 đầu vào hợp lệ, 476 so sánh lặp và 30 ca HTTP 422 (6 cũ + 24 mới).",
-            "Δ counts flag mismatches. Per stage, 238 valid inputs, 476 repeat comparisons and 30 HTTP 422 cases (6 legacy + 24 additional).",
+            "Δ là số cờ sai. Mỗi lượt có 238 đầu vào hợp lệ, 476 so sánh lặp và 30 ca đầu vào sai được từ chối đúng dự kiến với HTTP 422 (6 cũ + 24 mới).",
+            "Δ counts flag mismatches. Per stage, 238 valid inputs, 476 repeat comparisons and 30 expected HTTP 422 rejections (6 legacy + 24 additional).",
           ),
         ) +
         actions(btn(run, "GitHub Actions ↗")),
@@ -822,8 +826,8 @@ function registry() {
       "04 / " + t("Theo dõi phát hiện", "Issue register"),
       t("Bằng chứng để đóng phát hiện", "What closes a finding?"),
       t(
-        "Bộ lọc áp dụng cho toàn sổ. Vai trò giả lập. Kiểm tra kỹ thuật đạt không đóng hạn chế dữ liệu.",
-        "This register spans all scenarios. Roles are simulated. Passing a technical check cannot resolve data limitations.",
+        "Sổ này bao gồm mọi kịch bản. “Mở” là vấn đề nghiên cứu cần thêm bằng chứng. Vai trò được mô phỏng. Việc đạt kiểm tra kỹ thuật chưa giải quyết các hạn chế về dữ liệu.",
+        "This register covers all scenarios. Open findings need more evidence. A blocked test build and a passing retest show how the control worked. Roles are illustrative.",
       ),
     ) +
     panel(
@@ -835,8 +839,8 @@ function registry() {
               [t("Bước", "Step"), t("Kết quả", "Status")],
               [
                 [
-                  t("Phát hiện", "Detection") + " · " + cases()[r.case],
-                  result(false),
+                  t("Bản thử có lỗi", "Seeded defect") + " · " + cases()[r.case],
+                  tag(t("Đã chặn bản lỗi", "Faulty build blocked"), "stop"),
                 ],
                 [
                   t("Kiểm tra lại", "Retest") +
@@ -846,7 +850,7 @@ function registry() {
                       : r.case === "feed"
                         ? "Boosting"
                         : t("Đối chứng sạch", "Clean control")),
-                  result(r.status === "verified"),
+                  r.status === "verified" ? tag(t("Đạt sau kiểm tra lại", "Retest passed"), "ok") : result(false),
                 ],
                 [t("Phiên bản", "Revision"), d.commit.slice(0, 7)],
               ],
@@ -911,7 +915,7 @@ function release() {
       "05 / " + cases()[s.case],
       gate.technical === "PASS"
         ? t("Đạt kỹ thuật · Chỉ nghiên cứu", "Technical pass · Research only")
-        : t("Chặn phát hành", "Block release"),
+        : t("Không phát hành bản thử này", "Do not release this test build"),
       description(),
     ) +
     grid(
@@ -1150,7 +1154,7 @@ function render(focus) {
     select("case", t("Kịch bản", "Scenario"), cases()) +
     select("cut", t("Ngưỡng UCI", "UCI cutoff"), options) +
     tag(
-      gate.technical +
+      t("Kiểm định · ", "Model check · ") + gate.technical +
         " · " +
         (page === "api"
           ? "API 20%"
