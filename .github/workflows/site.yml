@@ -1,0 +1,29 @@
+name: Check release evidence and website
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, assurance-v2]
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install openpyxl pypdf playwright numpy
+      - run: python -m unittest test_gate -v
+      - run: python publish.py && python verify_release.py
+      - run: python -m playwright install --with-deps chromium
+      - run: python browser_check.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: assurance-pages
+          path: out/
+          include-hidden-files: true
+          if-no-files-found: error

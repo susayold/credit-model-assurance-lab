@@ -1,5 +1,10 @@
 # Model Assurance Lab · Credit score validation
 
+**[Interactive release review](https://susayold.github.io/credit-model-assurance-lab/) · [Methods & replay](ASSURANCE.md) · [Decision memo](release/Decision-Memo.pdf) · [Validation report](release/Validation-Report.pdf) · [Excel checks](release/Assurance.xlsx)**
+
+The 198 legacy synthetic inputs missed a deliberately seeded rounding defect. Twelve of 24 new boundary inputs caught it. Restarting the original Docker image returned zero mismatches. In a separate UCI development sample, 101 additional flags at 20% included seven observed events. Technical recovery permits research only.
+
+
 **[V5 · Release drift, label ambiguity and missing outcome challenge](snapshot_review.md)**
 
 **[V4 · Third-party outcomes review](lc_review.md)**

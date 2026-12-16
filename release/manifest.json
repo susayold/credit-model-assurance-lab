@@ -1,0 +1,24 @@
+{
+  "commit": "4fc7aed13a72eea95749a910057d6f77bc2caad2",
+  "run": "49761812734",
+  "hashes": {
+    "release/impact.json": "29ffb961f2236baa9f456e4072e8d0ada1798850dbe77df2f67029f97876e788",
+    "release/http.json": "40a3a7b2b9297cb9fc6fa90a3c811366b543b3fff1ce984b2ef7f98011e36b1e",
+    "study.py": "d09ba9cb736adb539475ae29ccaa9cbdf72e24a180bb5c5a9c0204800b9842cb",
+    "challenge.py": "b79bbfdc220e04ecf78997239e261261d1e5ef59cc7f52ece232c1d3bdc902e7",
+    "split_guard.py": "6712e9f3b55ba5fc2f64a80b2d2e6a55c2593ea10bede05f8583934593ee0058",
+    "validation.py": "22e2d92a7a626db5cc476f509bff29901fc42f3bcd290d12eb5f215520bee3f6",
+    "parity.py": "fb27c06b17104dec79e5077b11519d41f02ebfb0783a9bcb3cb433fac32842db",
+    "handoff.py": "580e18b78bd09d2fe0c74fe5cb8f0da866e2f64b39127d2edd4ee91b6a4de35a",
+    "reference.json": "59fafbd29c67ac4b88b46ac43de49f09dc5246016dae34ff053e7650d26f7935",
+    "intake.json": "58d8d48ee76303328679e42b2f3408bcb69de902ea1c1625c1df7cfc8f7b0cfe",
+    "Dockerfile": "41eb7261cb8f89abed01f7b3a896eac807c74d1377cadc403b81e5311b5af85d",
+    "impact.py": "b6a05ecc88d9ddf91b8b1446db5474d6897649958496b7ab1fd107f983eef428",
+    "service.py": "8e37a651689cf8969ac7c2b1d6d3697e5362e11da5ce57dd69e4640a101c868b",
+    "exercise.sh": "1b37d80a1ec6e68263697bcbe0da1aae98459be906a61037126f799a4cdd9564",
+    "replay.py": "d85109fff9037bdeefb100958ab72b93d642e57e5bce2c00502e02fe9de22f16",
+    "requirements.txt": "f1683d3ebe1b8efa2d541d09bf36d7fb75948739fc8e56dea2168974f3d3d1ab",
+    "PROTOCOL.md": "827d3a3af56b0c8596f1293664cf68a9692b4b34161bc74fb986385a1db5d572",
+    ".github/workflows/assurance.yml": "3fc1e5c815cdf14d4b36bd8797775ea6ad3d72bf8e67437cd963a0f8a9c05993"
+  }
+}
