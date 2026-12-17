@@ -10,4 +10,4 @@ For the opening book the current group's recorded default share through original
 
 [Offer log](https://doi.org/10.4121/12705737.v2) has 44.97% disagreement between an attribute and an acceptance event. Block substitution. Keep return, acceptance and actual funding as distinct business outcomes. No organizational independence or live validation claim.
 
-Run python snapshot_review.py to reconcile [inputs](monitor5_input.json) and [output](monitor5_results.json). The private platform archives cohort-level checks, no predictions or identities.
+Run `python snapshot_review.py` to reconcile the committed [inputs](monitor5_input.json) and [result](monitor5_results.json). It prints the replayed aggregates and fails if they differ from the fixed result; it does not rewrite either file. It checks counts, funnels, and the reported recovery and outcome totals against their denominators. The extreme missing-outcome diagnostic is a bound on this grouped evidence, not an approved PD. The private platform archives cohort-level checks, no predictions or identities.
