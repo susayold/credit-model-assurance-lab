@@ -15,3 +15,17 @@ class External(unittest.TestCase):
         r=load_receipt()
         r['OOT test'],r['OOS test']=r['OOS test'],r['OOT test']
         with self.assertRaises(ValueError): review(r)
+    def test_observed_events_are_whole_counts(self):
+        r=load_receipt()
+        a=r['OOT test']
+        a['events']+=0.5
+        n,k,p=a['n'],a['events'],r['events_train']/r['n_train']
+        a.update(rate=k/n,oe=k/a['expected'],constant_brier=(k*(1-p)**2+(n-k)*p*p)/n)
+        with self.assertRaisesRegex(ValueError,'Cohort contract'):
+            review(r)
+
+    def test_receipt_resolves_from_module_not_working_directory(self):
+        from tempfile import TemporaryDirectory
+        from contextlib import chdir
+        with TemporaryDirectory() as tmp, chdir(tmp):
+            self.assertTrue(review(load_receipt())['OOT test']['investigate'])

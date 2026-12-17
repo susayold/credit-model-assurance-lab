@@ -12,14 +12,14 @@ def limits(n,k,e):
     return [max(0,mid-half)/(1+z*z/n)/e,min(n,(mid+half)/(1+z*z/n))*1/e]
 
 def review(r):
-    if (r['n_train'],r['events_train'])!=(231064,591):
+    if any(type(r[key]) is not int for key in ('n_train','events_train')) or (r['n_train'],r['events_train'])!=(231064,591):
         raise ValueError('Training population')
     p=591/231064
     out={}
     for key,size in [('OOS test',232515),('OOT test',352788)]:
         a=r[key]
         n,k,e=a['n'],a['events'],a['expected']
-        if not all(isfinite(x) for x in a.values()) or n!=size or not (0<k<n and 0<e<n):
+        if type(n) is not int or type(k) is not int or not all(isfinite(x) for x in a.values()) or n!=size or not (0<k<n and 0<e<n):
             raise ValueError('Cohort contract')
         base=(k*(1-p)**2+(n-k)*p*p)/n
         if any(abs(a[t]-v)>1e-10 for t,v in [('rate',k/n),('oe',k/e),('constant_brier',base)]):
@@ -32,8 +32,9 @@ def review(r):
     return out
 
 def load_receipt():
-    b=Path('fm12_intake.json').read_bytes()
-    if sha256(b).hexdigest()!=Path('fm12.sha256').read_text().strip():
+    folder=Path(__file__).resolve().parent
+    b=(folder/'fm12_intake.json').read_bytes()
+    if sha256(b).hexdigest()!=(folder/'fm12.sha256').read_text().strip():
         raise ValueError('Stale intake')
     return json.loads(b)
 if __name__=='__main__':
