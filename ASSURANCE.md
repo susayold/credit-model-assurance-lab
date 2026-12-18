@@ -37,6 +37,10 @@ python -m playwright install chromium
 python browser_check.py
 ~~~
 
+Run packaging and release verification without `-O` or `-OO` and unset
+`PYTHONOPTIMIZE`; the manifest and release checks require assertions. The
+build refuses optimized mode rather than producing an unchecked bundle.
+
 On Windows the browser checks use Edge. To regenerate PDFs after a reviewed evidence change, run python reports.py between two builds. The six-sheet workbook is an independent check. Edit Settings B5 to change minutes. Regenerate the workbook from the reviewed receipt when the model changes. The release checks reject inconsistent values.
 
 For new measurements, run Release rehearsal on the hosted runner, inspect both JSON outputs, review deltas and update the lock explicitly. Do not silently overwrite the baseline. Run research, Docker assurance and site checks. Deploy only the checked assurance-pages artifact to gh-pages. Verify the live CV URL with python browser_check.py https://susayold.github.io/credit-model-assurance-lab/ and compare the published files. Revert the Pages release commit on failure. The prior deployment was 9d20b61.
