@@ -47,6 +47,12 @@ def inputs():
 
 
 def validate(d, h):
+    # The release contract below relies on assertions. Do not let Python's
+    # optimized mode remove the input lock and package unchecked evidence.
+    if not __debug__:
+        raise RuntimeError(
+            "Release validation requires assertions; run without -O or unset PYTHONOPTIMIZE."
+        )
     manifest = read("manifest.json")
     assert (
         manifest["hashes"] == inputs()
