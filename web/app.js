@@ -1229,13 +1229,16 @@ function download() {
       .filter((r) => s.filter === "all" || r.status === s.filter)
       .map((r) => {
         const [issue, owner, requirement] = records()[+r.id.slice(1) - 1];
-        return { ...r, issue, owner, requirement };
+        const context = r.kind === "external" ? { case: null, run: null } : {};
+        return { ...r, ...context, issue, owner, requirement };
       });
+  // The register spans all cases and cutoffs. Its exports use each finding's
+  // evidence, never the current simulator controls or an unrelated UCI run.
   rows = rows.map((x) => ({
-    revision: d.commit,
-    run_id: d.run,
-    scenario: s.case,
-    uci_cutoff_pct: s.cut,
+    revision: page === "findings" && x.kind === "external" ? null : d.commit,
+    run_id: page === "findings" ? x.run : d.run,
+    scenario: page === "findings" ? x.case : s.case,
+    uci_cutoff_pct: page === "findings" ? null : s.cut,
     ...x,
   }));
   const line = (a) =>
