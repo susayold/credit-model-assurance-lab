@@ -854,16 +854,15 @@ function registry() {
                         : t("Đối chứng sạch", "Clean control")),
                   r.status === "verified" ? tag(t("Đạt sau kiểm tra lại", "Retest passed"), "ok") : result(false),
                 ],
-                [t("Phiên bản", "Revision"), d.commit.slice(0, 7)],
               ],
             )
           : "") +
         cap(
           r.run
             ? t(
-                "Đã phát hiện lỗi và đối chiếu lại bản sạch ở lần chạy ",
-                "Seed detected and clean control rechecked in run ",
-              ) + r.run
+                "Đã kiểm tra lại bản đối chứng.",
+                "Clean control rechecked.",
+              )
             : t("Chưa có bằng chứng đóng phát hiện.", "Awaiting new evidence."),
         ) +
         actions(
@@ -1054,7 +1053,7 @@ function proof() {
             "CreditParam · Q2 + Q4/2021",
           ],
         ]) +
-        cap("Snapshot · " + d.commit + " · " + d.generated),
+        cap(t("Dữ liệu nghiên cứu", "Research data")),
     )
   );
 }
@@ -1172,12 +1171,7 @@ function render(focus) {
     "</button></div>" +
     pages[page]() +
     cap(
-      "Assurance Lab V2 · " +
-        d.commit.slice(0, 7) +
-        " · " +
-        d.generated.slice(0, 10) +
-        " · " +
-        t("Chỉ nghiên cứu", "Research only"),
+      t("Chỉ nghiên cứu", "Research only"),
     );
   if (page === "findings" || page === "proof") {
     const badge = $(".toolbar span");
