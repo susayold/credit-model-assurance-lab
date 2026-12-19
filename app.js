@@ -32,6 +32,8 @@ const labels = () => ({
   impact: t("Tác động", "Impact"),
   findings: t("Phát hiện", "Findings"),
   release: t("Phát hành", "Release"),
+  studies: t("Thẩm định tín dụng", "Credit validation"),
+  report: "Power BI",
   proof: t("Tài liệu", "Evidence"),
 });
 const cases = () => ({
@@ -1063,6 +1065,8 @@ const pages = {
   impact,
   findings: registry,
   release,
+  studies: assuranceStudies,
+  report: reportShell,
   proof,
 };
 function related(key) {
@@ -1184,6 +1188,9 @@ function render(focus) {
         : t("Hồ sơ chung", "Full record");
   }
 
+  if (page === "home") $("#main").insertAdjacentHTML("beforeend",chapterLinks());
+  if (page === "report" || page === "studies") $(".toolbar")?.remove();
+  if (page === "report") mountCreditStudy();
   if (page === "impact") hours();
   if (focus) $("#" + focus)?.focus({ preventScroll: true });
 }
@@ -1262,7 +1269,7 @@ $(".skip").onclick = (e) => {
   $("#main").focus();
 };
 $("#main").onchange = (e) => {
-  if (e.target.matches("select")) {
+  if (e.target.matches("select") && page !== "report") {
     s[e.target.id] = e.target.value;
     if (e.target.id === "case") {
       s.finding = related(s.case);
