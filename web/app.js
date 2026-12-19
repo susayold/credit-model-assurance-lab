@@ -1188,7 +1188,7 @@ function render(focus) {
         : t("Hồ sơ chung", "Full record");
   }
 
-  if (page === "home") $("#main").insertAdjacentHTML("beforeend",chapterLinks());
+  if (page === "home") {$("#main").insertAdjacentHTML("afterbegin",businessCover(english));$("#main").insertAdjacentHTML("beforeend",chapterLinks())}
   if (page === "report" || page === "studies") $(".toolbar")?.remove();
   if (page === "report") mountCreditStudy();
   if (page === "impact") hours();
@@ -1315,3 +1315,47 @@ function route() {
 }
 window.addEventListener("popstate", route);
 route();
+
+function businessCover(eng){
+ const tr=(a,b)=>eng?b:a,content=[
+  "Assurance Lab   /   Thẩm định mô hình|Assurance Lab   /   Model validation",
+  "AUC không đổi. Có thể tin dự báo rủi ro?|Same AUC. Can we trust the forecast?",
+  "Tôi thử giảm một nửa odds vỡ nợ trên cùng 6.017 chủ thẻ. Thứ tự rủi ro giữ nguyên, nhưng mô hình dự báo thiếu khoảng 527 trường hợp. Tôi đề xuất hoãn áp dụng cho đến khi kiểm định lại xác suất.|I halved the odds of default on the same 6,017 cardholders. Risk ranking held steady, yet the model missed about 527 events in aggregate. I would hold approval pending a fresh calibration review.",
+  "So sánh mô hình|Compare models",
+  "compare",
+  "Thẩm định độc lập · Ngưỡng quyết định · Quản trị mô hình|Validation · Decision thresholds · Model governance",
+  "Thử nghiệm theo kịch bản|Scenario workbench",
+  [
+    "Độ chính xác|Calibration",
+    "Một thước đo chưa đủ|Beyond ranking",
+    "Tỷ lệ thực tế trên dự báo tăng từ 1,002 lên 1,677 khi giảm odds. Tôi đối chiếu cả độ chính xác xác suất và khả năng xếp hạng trước khi đề xuất sử dụng.|The observed-to-expected ratio rose from 1.002 to 1.677 under the odds shift. I reviewed both probability accuracy and discrimination before making a recommendation.",
+    "Xem bằng chứng|Review evidence",
+    "studies"
+  ],
+  [
+    "Vận hành|Operations",
+    "101 lượt rà soát có giá trị gì?|What do 101 extra reviews buy?",
+    "Trong thử nghiệm làm tròn, cùng tăng thêm 101 hồ sơ nhưng nhóm bổ sung có 7 ca xấu ở ngưỡng 20% và 28 ca ở ngưỡng 25%. Cần xem cả chất lượng và khối lượng công việc.|In the rounding test, 101 additional reviews contained seven events at a 20% cutoff and 28 at 25%. Staffing decisions need both volume and yield.",
+    "Đo tác động|Measure impact",
+    "impact"
+  ],
+  [
+    "Quyết định|Governance",
+    "Điều kiện để phê duyệt|Conditions for approval",
+    "Tôi kiểm tra hồ sơ sát ngưỡng bằng xác suất chưa làm tròn và yêu cầu kiểm định lại trên mẫu độc lập trước khi mở rộng phạm vi sử dụng.|I checked borderline decisions at full precision and would require independent validation before expanding model use.",
+    "Xem tiêu chí phê duyệt|Review release criteria",
+    "release"
+  ]
+]
+ const get=x=>x.split('|')[eng?1:0]
+ return `<section class="biz assure"><div class="cover"><div class="copy"><div class="ey">${get(content[0])}</div>
+ <h2 class="title">${get(content[1])}</h2><p>${get(content[2])}</p>
+ <a class="go" href="${url("compare",{case:"odds"})}">${get(content[3])} <span>→</span></a></div>
+ <div class="art"><div class="k">UCI　 /　 ${tr('Thử nghiệm odds','Odds stress')}<span>n = 6,017</span></div>
+<div class="big">${tr('0,7235','0.7235')}</div><p>${tr('AUC ở cả hai phiên bản','AUC in both versions')}</p>
+<div style="margin-top:24px">${[[tr('Ca thực tế','Observed events'),1305],[tr('Dự báo gốc','Baseline forecast'),1302],[tr('Dự báo khi chia đôi odds','Forecast with halved odds'),778]].map(([label,n],i)=>`<div class="key"><span>${label}</span><strong style="color:white">${n.toLocaleString(eng?'en-US':'vi-VN')}</strong></div><div class="meter"><i style="width:${100*n/1305}%;background:${i===2?'var(--lit)':'var(--soft)'}"></i></div>`).join('')}</div>
+<div class="sub">${tr('Cùng mẫu kiểm định, cùng thứ tự rủi ro. Số ca dự báo được làm tròn đến đơn vị.','Same validation sample and ranking. Forecast counts rounded to whole events.')}</div></div></div>
+ <div class="by"><span>${get(content[5])}</span><a href="#report">${tr('Báo cáo Power BI','Power BI report')}　↗</a></div>
+ <div class="story">${content.slice(7).map(([tag,title,p,label,link,id],i)=>`<div><span class="k">0${i+1}　/　${get(tag)}</span><h3>${get(title)}</h3><p>${get(p)}</p><a href="${url(link,link==="impact"?{case:"round",cut:"20"}:{})}" ${id!=null?'data-study="'+id+'"':''}>${get(label)} →</a></div>`).join('')}</div>
+ <div class="next">${get(content[6])}</div></section>`
+}
