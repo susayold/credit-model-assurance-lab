@@ -1,3 +1,236 @@
+function evidenceChart(p,rows,ch,w=540,h=246,format,brand){
+ const [type,title,...js]=ch, k=p.dims.length, n=rows.length
+ const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ const values=rows.flatMap(r=>js.map(j=>r[k+j]))
+ const horizontal=type==='B'||type==='I'
+ const m=js.length, pct=p.formats[js[0]].includes('%')
+ const color=[brand,'#bd772b','#328c86'], hi=Math.max(0,...values),lo=Math.min(0,...values)
+ const high=hi||(!lo?1:0),low=lo,span=high-low
+ const x0=horizontal?Math.min(140,Math.max(65,Math.max(...rows.map(r=>r[0].length))*7.4+9)):66
+ const W=w-x0-24,H=h-42, step=horizontal?H/n:W/n
+ const x=v=>x0+W*(v-low)/span,y=v=>12+H*(high-v)/span
+ const f=(v,j)=>format(v,p.formats[j])
+ const tick=v=>pct?(v*100).toFixed(1)+'%':Math.abs(v)>=1e6?(v/1e6).toFixed(1)+'m':Math.abs(v)>=1000?(v/1000).toFixed(1)+'k':+v.toFixed(span<.1?4:span<10?2:1)
+ const text=(a,b,v,anchor='middle')=>'<text x="'+a+'" y="'+b+'" text-anchor="'+anchor+'" font-size="13" fill="#334e61">'+esc(v)+'</text>'
+ const line=(a,b,c,d,col='#dbe3e6',size=1)=>'<line x1="'+a+'" y1="'+b+'" x2="'+c+'" y2="'+d+'" stroke="'+col+'" stroke-width="'+size+'"/>'
+ let svg=''
+ for(let i=0;i<=4;i++){
+  const v=low+i*span/4
+  svg+=horizontal?line(x(v),12,x(v),12+H)+text(x(v),H+34,tick(v)):line(x0,y(v),x0+W,y(v))+text(x0-8,y(v)+4,tick(v),'end')
+ }
+ if(low<0)svg+=horizontal?line(x(0),10,x(0),H+12,'#92432a',2):line(x0,y(0),x0+W,y(0),'#92432a',2)
+ const band=Math.min(42,.72*step/m)
+ rows.forEach((r,i)=>{
+  const z=(i+.5)*step,a=x0+z,b=12+z
+  if(horizontal)svg+=text(x0-8,b+5,r[0],'end')
+  else if(i%Math.max(1,Math.ceil((r[0].length*7+8)/step))===0)svg+=text(a,H+34,r[0])
+  const tip=esc(r[0]+' · '+js.map(j=>p.metrics[j]+' '+f(r[k+j],j)).join(' / '))
+  svg+='<g><title>'+tip+'</title>'
+  if(type==='I'){
+   const [v,l,u]=js.map(j=>r[k+j])
+   svg+=line(x(l),b,x(u),b,color[0],4)+line(x(l),b-8,x(l),b+8,color[0],2)+line(x(u),b-8,x(u),b+8,color[0],2)+'<circle cx="'+x(v)+'" cy="'+b+'" r="7" fill="'+color[1]+'"/>'+text(Math.min(x0+W-46,Math.max(x0+46,x(v))),b-15,tick(v))
+  }else js.forEach((j,q)=>{
+   const v=r[k+j], shift=band*(q-m/2),clr=color[q]
+   if(type==='L'){
+    if(i)svg+=line(a-step,y(rows[i-1][k+j]),a,y(v),clr,3)
+    svg+='<circle r="4" cx="'+a+'" cy="'+y(v)+'" fill="'+clr+'"/>'
+   }else if(horizontal)svg+=line(x(0),b+shift+band/2,x(v),b+shift+band/2,clr,band*.91)
+   else svg+=line(a+shift+band/2,y(0),a+shift+band/2,y(v),clr,band*.91)
+  })
+  svg+='</g>'
+ })
+ const legend=type==='I'?'<span style="color:#995319">● Estimate</span>　━ 95% CI':js.map((j,i)=>'<span style="color:'+color[i]+'">● '+esc(p.metrics[j])+'</span>').join('　')
+ return '<b>'+esc(title)+'</b><div class="cp-key" style="font-size:14px;margin:6px 0">'+legend+'</div><svg role="img" aria-label="'+esc(title)+'" viewBox="0 0 '+w+' '+h+'" style="width:100%;display:block;height:auto">'+svg+'</svg>'
+}
+
+
+const studyDesign=[
+ {
+  "style": "B",
+  "tag": "MODEL CHALLENGE",
+  "vn": "Thẩm định mô hình",
+  "charts": [
+   [
+    "B",
+    "PD shock · event counts",
+    1,
+    2
+   ],
+   [
+    "C",
+    "Rank stability · AUC",
+    4
+   ],
+   [
+    "C",
+    "Calibration · O/E",
+    3
+   ]
+  ]
+ },
+ {
+  "style": "F",
+  "tag": "REVIEW CAPACITY",
+  "vn": "Năng lực rà soát",
+  "charts": [
+   [
+    "C",
+    "Extra reviews and events",
+    0,
+    1
+   ],
+   [
+    "L",
+    "Event capture",
+    6
+   ],
+   [
+    "L",
+    "Extra flag rate",
+    2
+   ]
+  ]
+ },
+ {
+  "style": "C",
+  "tag": "OUT OF TIME",
+  "vn": "Kiểm tra ngoài thời gian",
+  "charts": [
+   [
+    "C",
+    "Defaults vs forecast",
+    1,
+    2
+   ],
+   [
+    "B",
+    "Brier vs prevalence",
+    5,
+    6
+   ],
+   [
+    "C",
+    "Observed / expected",
+    3
+   ]
+  ]
+ },
+ {
+  "style": "E",
+  "tag": "BAND TEST",
+  "vn": "Kiểm tra nhóm điểm",
+  "charts": [
+   [
+    "L",
+    "Events by score band",
+    2,
+    3
+   ],
+   [
+    "C",
+    "Observed / expected",
+    4
+   ],
+   [
+    "L",
+    "Bad rate",
+    5
+   ]
+  ]
+ },
+ {
+  "style": "A",
+  "tag": "TRANSFER TEST",
+  "vn": "Khả năng áp dụng",
+  "charts": [
+   [
+    "C",
+    "Charge-offs by vintage",
+    1,
+    2
+   ],
+   [
+    "L",
+    "O/E drift",
+    5
+   ],
+   [
+    "L",
+    "Rank stability",
+    3
+   ]
+  ]
+ },
+ {
+  "style": "D",
+  "tag": "CONCENTRATION",
+  "vn": "Tập trung rủi ro",
+  "charts": [
+   [
+    "C",
+    "Volume and events",
+    0,
+    1
+   ],
+   [
+    "L",
+    "Bad rate",
+    6
+   ],
+   [
+    "C",
+    "Calibration · O/E",
+    5
+   ]
+  ]
+ },
+ {
+  "style": "B",
+  "tag": "RECALIBRATION",
+  "vn": "Hiệu chỉnh lại",
+  "charts": [
+   [
+    "B",
+    "Forecast revision",
+    1,
+    2
+   ],
+   [
+    "C",
+    "Brier score",
+    4
+   ],
+   [
+    "B",
+    "Observed / expected",
+    5
+   ]
+  ]
+ },
+ {
+  "style": "C",
+  "tag": "OUTCOME BOUNDS",
+  "vn": "Giới hạn quan sát",
+  "charts": [
+   [
+    "B",
+    "Default rate bounds",
+    2,
+    3
+   ],
+   [
+    "C",
+    "Unresolved share",
+    4
+   ],
+   [
+    "B",
+    "Open cases",
+    1
+   ]
+  ]
+ }
+]
 const caseTitle=i=>english?creditStudy[i].title:['AUC và xác suất vỡ nợ','Ảnh hưởng của ngưỡng rà soát','Hiệu chỉnh theo thời gian','Sai lệch theo nhóm điểm','Khả năng áp dụng thẻ điểm','Tập trung rủi ro theo PD','Hiệu chỉnh trên năm 2014','Rủi ro khi thiếu kết quả'][i]
 function chapterLinks(){
  return '<div class="cp-links"><a href="#studies"><small>MODEL RISK</small><h2>'+t('Thẩm định mô hình tín dụng','Credit model validation')+'</h2>'+t('Từ chất lượng xếp hạng đến khả năng áp dụng','From ranking to population transfer')+' ↗</a><a href="#report"><small>POWER BI</small><h2>'+t('Báo cáo bổ sung','Supplementary report')+'</h2>'+t('8 trang và 53 công thức DAX','8 pages and 53 DAX measures')+' ↗</a></div>'
@@ -37,19 +270,18 @@ function mountCreditStudy(){
    if(p.ratios[j]){const [a,b]=p.ratios[j];value=sum(a)/sum(b)}
    return `<div><small>${label}</small><strong>${formatStudy(value,p.formats[j])}</strong></div>`
   }
-  function chart([title,...js]){
-   const max=Math.max(...rows.flatMap(r=>js.map(j=>r[k+j])))||1
-   return `<div class="cp-chart"><b>${title}</b><div class="cp-key">${js.map((j,i)=>`<span class="tone${i}">● ${ms[j]}</span>`).join('')}</div>
-    ${rows.map(r=>`<div class="cp-bar"><span>${r[0]}</span><div>${js.map((j,i)=>`<div title="${ms[j]} · ${formatStudy(r[k+j],p.formats[j])}"><i class="tone${i}" style="width:${Math.max(0,100*r[k+j]/max)}%"></i></div>`).join('')}</div><span>${js.map(j=>formatStudy(r[k+j],p.formats[j])).join(' / ')}</span></div>`).join('')}</div>`
+  const concept=studyDesign[cpIndex]
+  function chart(ch){
+   return '<div class="cp-chart">'+evidenceChart(p,rows,ch,rows.length>6?680:476,235,formatStudy,'#182c53')+'</div>'
   }
   el.innerHTML=`<div class="cp-tabs">${creditStudy.map((a,i)=>`<button data-index="${i}" aria-pressed="${i===cpIndex}">${a.id} · ${caseTitle(i)}</button>`).join('')}</div>
    <div class="cp-actions"><button data-change="-1" aria-label="Previous">←</button>${p.id} / 08<button data-change="1" aria-label="Next">→</button>
    <button id="cp-mode">${cpDesign?t('Tương tác','Interactive'):t('Ảnh mẫu','Design preview')}</button>
    <button id="cp-expand">${document.fullscreenElement?t('Thoát','Exit'):t('Toàn màn hình','Full screen')}</button></div>
-   ${cpDesign?`<img alt="${p.title}" src="assurance-${p.id}.png">`:`<div class="cp-sheet">
+   ${cpDesign?`<img alt="${p.title}" src="assurance-${p.id}.png?v=business2">`:`<div class="cp-sheet cp-${concept.style}">
    <div class="cp-top"><div><small>${p.id}　/　${p.scope}</small><h2>${caseTitle(cpIndex)}</h2></div>
    <label>${p.filter} <select>${[...(k===1?['All']:[]),...p.options].map(x=>`<option ${x===choice?'selected':''}>${x}</option>`).join('')}</select></label></div>
-   <div class="cp-numbers">${p.cards.map(card).join('')}</div><div class="cp-charts">${p.charts.map(chart).join('')}</div>
+   <div class="cp-topic">${english?concept.tag:concept.vn}</div><div class="cp-numbers">${p.cards.map(card).join('')}</div><div class="cp-charts">${concept.charts.map(chart).join('')}</div>
    <div class="cp-table"><table><thead><tr>${p.dims.concat(ms).map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.slice(0,k).concat(ms.map((_,j)=>formatStudy(r[k+j],p.formats[j]))).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`}`
   const active=el.querySelector('[aria-pressed=true]')
   active.parentElement.scrollLeft=active.offsetLeft-30
