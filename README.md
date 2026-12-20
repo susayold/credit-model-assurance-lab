@@ -19,7 +19,7 @@ The 198 legacy synthetic inputs missed a deliberately seeded rounding defect. Tw
 
 [![Assurance dashboard preview](showcase/preview.png)](showcase/index.html)
 
-**Explore the results** · [Download HTML](https://drive.google.com/open?id=1in4iPW1hAwJibc6jBl6wdfyWEIpNDW_y) or open `showcase/index.html` from a checkout. Select a chart row for context. Switch metrics or export the visible series as CSV. All data are aggregated and embedded.
+**[View the research dashboard](https://susayold.github.io/credit-model-assurance-lab/#bi-study)** · [Request the Power BI report by email](mailto:nguyen28052005@gmail.com?subject=Credit%20Model%20Assurance%20Lab%20Power%20BI). Detailed files are private.
 
 ## What I checked
 
