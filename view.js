@@ -285,7 +285,7 @@ function mountCreditStudy(){
    <div class="cp-table"><table><thead><tr>${p.dims.concat(ms).map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.slice(0,k).concat(ms.map((_,j)=>formatStudy(r[k+j],p.formats[j]))).map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`}`
   const active=el.querySelector('[aria-pressed=true]')
   active.parentElement.scrollLeft=active.offsetLeft-30
-  paintFinding($('#cp-comment'),en?p.headline:p.vi,en?'Key finding':'Nhận định',p.id,`${english?['Use both rank and calibration diagnostics on an independent sample.','Compare full precision scores with the cutoff before rounding for display.','The aggregate FM12 check cannot reproduce loan-level scores.','Inspect forecast deviations across all ten bands.','Check vintage mix and potential sample overlap.','Compare volume with default rates within each PD band.','A fresh holdout is required after the post-hoc adjustment.','Verify account closure before estimating lifetime risk.'][cpIndex]:p.action}`)
+  paintFinding($('#cp-comment'),english?p.headline:p.vi,english?'Key finding':'Nhận định',p.id,`${english?['Use both rank and calibration diagnostics on an independent sample.','Compare full precision scores with the cutoff before rounding for display.','The aggregate FM12 check cannot reproduce loan-level scores.','Inspect forecast deviations across all ten bands.','Check vintage mix and potential sample overlap.','Compare volume with default rates within each PD band.','A fresh holdout is required after the post-hoc adjustment.','Verify account closure before estimating lifetime risk.'][cpIndex]:p.action}`)
 
  }
  function step(i){cpIndex=(i+8)%8;cpFilter=undefined;draw()}
