@@ -4,6 +4,45 @@
 
 The 198 legacy synthetic inputs missed a deliberately seeded rounding defect. Twelve of 24 new boundary inputs caught it. Restarting the original Docker image returned zero mismatches. In a separate UCI development sample, 101 additional flags at 20% included seven observed events. Technical recovery permits research only.
 
+## Power BI · Credit Model Assurance Lab
+
+Halving the odds leaves the ranking unchanged while the observed-to-expected ratio rises to 1.677. The eight views trace calibration, cutoffs and missing outcomes.
+
+[![Credit Model Assurance Lab · Can ranking conceal a PD shift?](docs/bi-gallery/01.png)](docs/bi-gallery/01.png)
+
+<details>
+<summary>Browse the remaining report pages</summary>
+
+**02 · Review volume at the cutoff**
+
+[![Credit Model Assurance Lab · Review volume at the cutoff](docs/bi-gallery/02.png)](docs/bi-gallery/02.png)
+
+**03 · Mortgage calibration over time**
+
+[![Credit Model Assurance Lab · Mortgage calibration over time](docs/bi-gallery/03.png)](docs/bi-gallery/03.png)
+
+**04 · Calibration across score bands**
+
+[![Credit Model Assurance Lab · Calibration across score bands](docs/bi-gallery/04.png)](docs/bi-gallery/04.png)
+
+**05 · Does the scorecard transfer?**
+
+[![Credit Model Assurance Lab · Does the scorecard transfer?](docs/bi-gallery/05.png)](docs/bi-gallery/05.png)
+
+**06 · Risk concentration by PD band**
+
+[![Credit Model Assurance Lab · Risk concentration by PD band](docs/bi-gallery/06.png)](docs/bi-gallery/06.png)
+
+**07 · What changed after recalibration?**
+
+[![Credit Model Assurance Lab · What changed after recalibration?](docs/bi-gallery/07.png)](docs/bi-gallery/07.png)
+
+**08 · How missing outcomes affect PD**
+
+[![Credit Model Assurance Lab · How missing outcomes affect PD](docs/bi-gallery/08.png)](docs/bi-gallery/08.png)
+
+</details>
+
 
 **[V5 · Release drift, label ambiguity and missing outcome challenge](snapshot_review.md)**
 
