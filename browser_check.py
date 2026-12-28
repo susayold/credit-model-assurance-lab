@@ -11,6 +11,21 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 
+def assert_finding_provenance(rows, data):
+    by_id = {r["id"]: r for r in data["findings"]}
+    for row in rows:
+        finding = by_id[row["id"]]
+        assert (row["kind"], row["status"]) == (finding["kind"], finding["status"])
+        assert row["uci_cutoff_pct"] == "", row
+        if finding["kind"] == "external":
+            assert all(row[key] == "" for key in
+                       ("revision", "run_id", "run", "scenario", "case")), row
+        else:
+            assert row["revision"] == data["study"]["commit"], row
+            assert row["run_id"] == row["run"] == (finding["run"] or ""), row
+            assert row["scenario"] == row["case"] == finding["case"], row
+
+
 def run():
     root = Path(__file__).resolve().parent / "out"
     data = json.loads((root / "receipt.json").read_text(encoding="utf8"))
@@ -155,9 +170,13 @@ def run():
         p.select_option("#case", "odds")
         assert "V04" in p.inner_text(".panel h2")
         p.select_option("#filter", "open")
-        assert {r["id"] for r in download()} == {"V01", "V02", "V08"}
+        open_findings = download()
+        assert {r["id"] for r in open_findings} == {"V01", "V02", "V08"}
+        assert_finding_provenance(open_findings, data)
         p.select_option("#filter", "verified")
-        assert len(download()) == 7
+        verified_findings = download()
+        assert len(verified_findings) == 7
+        assert_finding_provenance(verified_findings, data)
         tab("compare")
         p.select_option("#case", "feed")
         p.select_option("#metric", "auc")
